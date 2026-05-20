@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "深交所大宗交易数据抓取",
+  "version": "1.0",
+  "description": "在深交所权益类证券大宗交易页面抓取表格数据并导出CSV",
+  "permissions": ["activeTab", "scripting"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "深交所大宗交易抓取"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.szse.cn/disclosure/deal/block/equity/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

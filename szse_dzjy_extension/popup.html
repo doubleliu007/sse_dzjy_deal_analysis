@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 340px; padding: 16px; font: 14px/1.6 -apple-system, "Microsoft YaHei", sans-serif; color: #333; }
+  h3 { font-size: 15px; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid #1a4b8c; color: #1a4b8c; }
+  .tip { font-size: 12px; color: #888; margin-bottom: 12px; line-height: 1.5; }
+  .tip b { color: #c00; }
+  .btn-row { display: flex; gap: 8px; }
+  .btn {
+    flex: 1; padding: 10px; border: none; border-radius: 6px; cursor: pointer;
+    font-size: 14px; font-weight: 600; color: #fff; transition: background .2s;
+  }
+  #btn-start { background: #1a4b8c; }
+  #btn-start:hover { background: #15396d; }
+  #btn-stop { background: #c0392b; }
+  #btn-stop:hover { background: #96281b; }
+  .btn:disabled { background: #aaa; cursor: not-allowed; }
+  #status { margin-top: 12px; font-size: 13px; min-height: 20px; color: #555; }
+  .progress { margin-top: 8px; height: 6px; background: #e8e8e8; border-radius: 3px; overflow: hidden; }
+  .progress-bar { height: 100%; width: 0%; background: #1a4b8c; transition: width .3s; }
+</style>
+</head>
+<body>
+  <h3>深交所大宗交易数据抓取</h3>
+  <div class="tip">
+    1. 在深交所页面设置日期，点击 <b>查询</b><br>
+    2. 点击「开始抓取」自动切换到协议交易标签<br>
+    3. 随时点击「停止并保存」导出已抓取数据
+  </div>
+
+  <div class="btn-row">
+    <button class="btn" id="btn-start">开始抓取</button>
+    <button class="btn" id="btn-stop" disabled>停止并保存</button>
+  </div>
+
+  <div id="status"></div>
+  <div class="progress"><div class="progress-bar" id="progress-bar"></div></div>
+
+<script src="popup.js"></script>
+</body>
+</html>
